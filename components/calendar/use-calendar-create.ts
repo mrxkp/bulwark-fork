@@ -20,6 +20,7 @@ import type { useCalendarViewMode } from "@/components/calendar/use-calendar-vie
 import type { useCalendarEditors, useCalendarOpenEditors } from "@/components/calendar/use-calendar-editors";
 import type { useCalendarDetails } from "@/components/calendar/use-calendar-details";
 import type { useCalendarSave } from "@/components/calendar/use-calendar-save";
+import {useSettingsStore} from "@/stores/settings-store";
 
 export function useCalendarCreate(
   { t, isMobile, client }: ReturnType<typeof useCalendarShell>,
@@ -35,6 +36,7 @@ export function useCalendarCreate(
 ) {
   // Lists a new task can go into: task lists, writable, not a subscription (pim-p2-13).
   const writableTaskCalendars = useWritableTaskLists(calendars, taskStore.tasks, isSubscriptionCalendar);
+  const defaultCalendarForNewEvents = useSettingsStore((s) => s.defaultCalendarForNewEvents);
 
   // Calendars a new event can go into: never a subscription or read-only one
   // (#762), nor a task list (pim-p2-2). Coloured as the grid shows them.
@@ -52,7 +54,7 @@ export function useCalendarCreate(
     }
     const finalEnd = end ?? (allDay ? start : endAfterEventLength(start, defaultEventLength));
     // The account on screen's calendar, not the first account's (pim-p2-4).
-    const preferred = preferredTarget(writableCalendars, activeLocalAccountId, lastEventCalendarIds);
+    const preferred = preferredTarget(writableCalendars, activeLocalAccountId, defaultCalendarForNewEvents, lastEventCalendarIds);
     setShowEventModal(false);
     setEditEvent(null);
     setShowTaskModal(false);

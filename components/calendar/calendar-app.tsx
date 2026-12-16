@@ -8,7 +8,7 @@ import { SkeletonRegion } from "@/components/boot-skeleton/kit";
 import { TasksSkeleton, TasksSkeletonBody, tasksSkeletonText } from "@/components/boot-skeleton/tasks-skeleton";
 import dynamic from "next/dynamic";
 import { TaskModal } from "@/components/calendar/task-modal";
-import { EventModal } from "@/components/calendar/event-modal";
+import {editorProps, EventModal, useEventDisplay} from "@/components/calendar/event-modal";
 import { AppTopBannerSlot } from "@/components/plugins/app-top-banner-slot";
 import { NavigationRail } from "@/components/layout/navigation-rail";
 import { InlineAppView } from "@/components/layout/inline-app-view";
@@ -27,6 +27,7 @@ import { CalendarView } from "@/components/calendar/calendar-view";
 import { CalendarPageSidebar } from "@/components/calendar/calendar-page-sidebar";
 import { CalendarPageToolbar } from "@/components/calendar/calendar-page-toolbar";
 import { CalendarMenus, CalendarDialogs, WebcalAccountPicker } from "@/components/calendar/calendar-dialogs";
+import {useSettingsStore} from "@/stores/settings-store";
 
 // Keep the build flag at the import boundary. Hiding the menu alone still
 // ships server-only request handlers in the static calendar chunk.
@@ -301,7 +302,7 @@ function EventEditor({ page }: { page: CalendarPage }) {
   const { isMobile } = page.shell;
   const { isSubscriptionCalendar } = page.data;
   const { userEmailsFor } = page.identity;
-  const { eventEditorExpanded, toggleEventEditorExpanded, defaultCalendarIdForCreate, editEvent,
+  const { eventEditorExpanded, toggleEventEditorExpanded, editEvent,
     maxParticipants, defaultModalDate, defaultModalEndDate, defaultModalAllDay, setPendingPreview,
     defaultModalTitle, modalStartsInEdit, copySource, setEventEditorDirty } = page.editors;
   const { openEventContextMenuFrom } = page.details;
@@ -310,6 +311,8 @@ function EventEditor({ page }: { page: CalendarPage }) {
   const { handleDuplicateEvent } = page.create;
   const { handleDeleteEvent, handleRsvp } = page.mutations;
   const { displayCalendars, visibleEvents } = page.visible;
+  const defaultCalendarForNewEvents = useSettingsStore((s) => s.defaultCalendarForNewEvents);
+
   return (
     <EventModal
       key={`${editEvent?.id ?? (copySource ? `copy:${copySource.id}` : 'new')}${modalStartsInEdit ? ':edit' : ''}`}
@@ -321,7 +324,7 @@ function EventEditor({ page }: { page: CalendarPage }) {
       defaultAllDay={defaultModalAllDay}
       defaultTitle={defaultModalTitle}
       startInEditMode={modalStartsInEdit}
-      defaultCalendarId={defaultCalendarIdForCreate}
+      defaultCalendarId={defaultCalendarForNewEvents}
       onSave={handleSaveEvent}
       onDelete={handleDeleteEvent}
       onDuplicate={handleDuplicateEvent}

@@ -200,7 +200,7 @@ export function useEventCalendar(
     const targets = eventTargets(calendars, isSubscriptionCalendar);
     if (defaultCalendarId && targets.some(c => c.id === defaultCalendarId)) return defaultCalendarId;
     // Never default new events into a subscription / read-only calendar (#762).
-    return preferredTarget(targets, activeLocalAccountId, lastEventCalendarIds)?.id
+    return preferredTarget(targets, activeLocalAccountId, defaultCalendarId, lastEventCalendarIds)?.id
       || calendars[0]?.id || "";
   });
 

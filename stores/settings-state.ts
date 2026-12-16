@@ -635,6 +635,12 @@ export interface SettingsState extends AccessibilitySettings {
    * does not start from them (#1185). Device-only settings are kept.
    */
   forgetSyncedSettings: () => void;
+
+
+  /**
+   * Default calendar selection for shared calendars
+   */
+  defaultCalendarForNewEvents: string | undefined;
 }
 
 /**
@@ -923,6 +929,7 @@ export const DEFAULT_SETTINGS = {
   } as Record<DebugCategory, boolean>,
   settingsSyncDisabled: false,
   explicitSettings: [] as string[],
+  defaultCalendarForNewEvents: undefined,
 };
 
 export type SetSettings = (partial: Partial<SettingsState> | ((state: SettingsState) => Partial<SettingsState>)) => void;

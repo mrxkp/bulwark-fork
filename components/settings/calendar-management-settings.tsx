@@ -9,7 +9,7 @@ import type { Calendar, CalendarComponentType } from '@/lib/jmap/types';
 import { useAuthStore } from '@/stores/auth-store';
 import { getActiveAccountSlotHeaders } from '@/lib/auth/active-account-slot';
 import { toast } from '@/stores/toast-store';
-import { SettingsSection, SettingItem, ToggleSwitch } from './settings-section';
+import {SettingsSection, SettingItem, ToggleSwitch, Select} from './settings-section';
 import { Plus, Pencil, Trash2, Calendar as CalendarIcon, Copy, Link, Upload, RefreshCw, Bell, ArrowUp, ArrowDown, GripVertical, MoreVertical, Eye, EyeOff, TrashX, Rss, Share } from '@/components/icons';
 import { usePolicyStore } from '@/stores/policy-store';
 import { IconButton } from '@/components/ui/icon-button';
@@ -324,11 +324,10 @@ export function CalendarManagementSettings() {
   const tImport = useTranslations('calendar.import');
   const tSub = useTranslations('calendar.subscription');
   const tConfirm = useTranslations('settings.calendar_management');
-  const timeFormat = useSettingsStore((s) => s.timeFormat);
+  const {timeFormat, defaultCalendarForNewEvents, updateSetting} = useSettingsStore();
   const sharedCalendarColors = useSettingsStore((s) => s.sharedCalendarColors);
   const setSharedCalendarColor = useSettingsStore((s) => s.setSharedCalendarColor);
   const hideUnsubscribedCalendars = useSettingsStore((s) => s.hideUnsubscribedCalendars);
-  const updateSetting = useSettingsStore((s) => s.updateSetting);
   const setCalendarSubscribed = useCalendarStore((s) => s.setCalendarSubscribed);
   const { isSettingHidden, isSettingLocked } = usePolicyStore();
   const colorPickerRef = useRef<HTMLDivElement>(null);
@@ -728,6 +727,26 @@ export function CalendarManagementSettings() {
           />
         </SettingItem>
       )}
+      <SettingItem
+          label={t('default_calendar_for_new_events')}
+      >
+        <Select
+            value={defaultCalendarForNewEvents || calendars
+                .filter(cal => !isSubscriptionCalendar(cal.id))
+                .filter(cal => !managedAccountId || cal.accountId === managedAccountId)[0].id}
+            onChange={(value) => updateSetting('defaultCalendarForNewEvents', value as string)}
+            options={calendars
+                .filter(cal => !isSubscriptionCalendar(cal.id))
+                .filter(cal => !managedAccountId || cal.accountId === managedAccountId)
+                .map((cal) => {
+                  return {
+                    value: cal.id,
+                    label: cal.name
+                  }
+                })}
+        />
+      </SettingItem>
+
       <div className="space-y-2">
         {calendarGroups.map((group) => (
           <div key={group.key || 'own'} className="space-y-2" data-testid="calendar-settings-group">

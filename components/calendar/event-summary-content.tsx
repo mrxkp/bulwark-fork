@@ -50,7 +50,6 @@ export function EventSummaryContent({ form, event }: { form: EventForm; event: C
           {t("participants.invited_by", { name: organizerInfo?.name || organizerInfo?.email || t("participants.organizer") })}
         </p>
         )}
-
         <EventDateTime event={event} display={form.display} />
 
         {/* Location */}

@@ -183,6 +183,7 @@ export function createSettingsBlobActions(set: SetSettings, get: GetSettings, de
       showTasksOnCalendar: state.showTasksOnCalendar,
       showTasksApp: state.showTasksApp,
       showBirthdayCalendar: state.showBirthdayCalendar,
+      defaultCalendarForNewEvents: state.defaultCalendarForNewEvents,
       hideUnsubscribedCalendars: state.hideUnsubscribedCalendars,
       birthdayCalendarColor: state.birthdayCalendarColor,
       sharedCalendarColors: state.sharedCalendarColors,

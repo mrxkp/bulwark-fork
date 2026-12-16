@@ -1956,7 +1956,8 @@
       },
       "sidebar_account_switcher": {
         "label": "Account switcher at the top of the sidebar"
-      },
+      },
+
       "show_rail_account_list": {
         "label": "Show account avatars on the navigation rail",
         "description": "Display individual account circles at the bottom of the navigation rail for quick switching, with a sign-out button below."
@@ -5650,6 +5651,7 @@
       "shared_with_count": "{count, plural, one {Shared with 1 person} other {Shared with # people}}",
       "move_up": "Move up",
       "move_down": "Move down",
+      "default_calendar_for_new_events": "Default calendar for new events",
       "kind": "Contents",
       "kind_events": "Events",
       "kind_tasks": "Tasks",
